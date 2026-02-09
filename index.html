@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Babuu 🤍</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Georgia, serif;
+  background:linear-gradient(#fff1f5,#ffe4ec);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.container{
+  width:90%;
+  max-width:760px;
+  background:#fff;
+  border-radius:25px;
+  box-shadow:0 0 35px rgba(255,150,180,.5);
+  padding:30px;
+  position:relative;
+  text-align:center;
+}
+
+h1{color:#e75480;}
+
+input{
+  padding:12px;
+  width:70%;
+  border-radius:20px;
+  border:1px solid #eaa;
+  font-size:16px;
+}
+
+button{
+  margin-top:20px;
+  padding:12px 35px;
+  border:none;
+  border-radius:25px;
+  background:#e75480;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.letter{
+  font-size:18px;
+  line-height:1.8;
+  color:#444;
+  min-height:240px;
+}
+
+.rose{
+  position:absolute;
+  font-size:32px;
+  left:50%;
+  transform:translateX(-50%);
+  top:150px;
+  pointer-events:none;
+}
+
+.picPage{
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+
+.picPage img{
+  width:45%;
+  border-radius:20px;
+  animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{box-shadow:0 0 15px pink;}
+  to{box-shadow:0 0 35px hotpink;}
+}
+
+.final{
+  height:320px;
+  position:relative;
+}
+
+.heart{
+  font-size:45px;
+  animation:beat 1s infinite;
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.3);}
+}
+
+.petal{
+  position:fixed;
+  top:-10px;
+  font-size:22px;
+  animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="pal.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="app">
+
+<div id="passPage">
+  <h1>will you be my valentine babuuuuu 🤍</h1>
+  <input id="pass" placeholder="type your answer">
+  <br>
+  <button onclick="openLetter()">Open 💌</button>
+</div>
+
+</div>
+
+<script>
+const app=document.getElementById("app");
+
+const messages=[
+`Babuu…
+
+jab aapne “yes babu” likha,
+toh sirf ek page open nahi hua…
+mere dil ki poori duniya khul gayi 🤍`,
+
+`Babuu,
+main aapse sirf pyaar hi nahi karta,
+main aapki izzat karta hoon,
+aapki muskurahat ko apni sabse badi kamai maanta hoon.`,
+
+`aap jab khush hoti ho,
+toh meri har thakaan khud hi mit jaati hai…
+aur jab aap chup hoti ho,
+mera dil bina bole samajh jaata hai
+ki aapko sirf ek apna chahiye 🫶`,
+
+`Babuu,
+main perfect nahi hoon,
+lekin main dil se ye wada karta hoon
+ki main har din
+aapke liye behtar banne ki koshish karunga.`,
+
+`aapki baaton ko sirf sununga nahi,
+unhe samajhne ki koshish karunga.
+aapke sapno me sirf saath hi nahi,
+himat ban kar bhi khada rahunga.`,
+
+`aaj Valentine’s Day par
+main aapse koi badi baat nahi pooch raha…
+bas itna hi kehna chahta hoon ki
+
+aap meri zindagi ka
+sabse khoobsurat faisla ho, Babuu.`,
+
+`agar kabhi duniya thakaa de,
+toh yaad rakhna—
+kahin na kahin
+koi dil hai
+jo sirf aapke liye dhadakta hai 🤍
+
+Happy Valentine’s Day, Babuu…
+aapka hi.`
+];
+
+let page=0,char=0;
+
+function openLetter(){
+ if(pass.value.toLowerCase()=="yes babu"){
+  music.play();
+  showLetter();
+ }
+}
+
+function showLetter(){
+ app.innerHTML=`
+  <div class="rose" id="rose">🌹</div>
+  <div class="letter" id="text"></div>
+  <button id="next" onclick="nextPage()" style="display:none;">Next 🤍</button>
+ `;
+ typeText();
+}
+
+function typeText(){
+ let t=messages[page];
+ if(char<t.length){
+  text.innerHTML+=t[char]=="\n"?"<br>":t[char];
+  rose.style.top=150+(char*0.35)+"px";
+  char++;
+  setTimeout(typeText,45);
+ }else{
+  next.style.display="inline-block";
+ }
+}
+
+function nextPage(){
+ page++; char=0;
+ if(page<messages.length){
+  text.innerHTML="";
+  next.style.display="none";
+  typeText();
+ }else showPicPage();
+}
+
+function showPicPage(){
+ app.innerHTML=`
+  <div class="picPage">
+    <div class="letter">
+      Babuu 🤍<br><br>
+      main hamesha aapki izzat karta rahunga,<br>
+      aapke har sapne ka saath dunga,<br>
+      aur har mod par sirf aapka banke rahunga.
+    </div>
+    <img src="cute.jpeg">
+  </div>
+ `;
+ setTimeout(showFinal,5000);
+}
+
+function showFinal(){
+ app.innerHTML=`
+  <div class="final">
+    <div class="heart">❤️</div>
+    <h1>I love you forever Babuuuu ❤️</h1>
+  </div>
+ `;
+ for(let i=0;i<35;i++){
+  let p=document.createElement("div");
+  p.className="petal";
+  p.innerHTML="🌸";
+  p.style.left=Math.random()*100+"vw";
+  p.style.animationDelay=Math.random()*5+"s";
+  document.body.appendChild(p);
+ }
+}
+</script>
+
+</body>
+</html>
